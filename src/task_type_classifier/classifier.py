@@ -7,7 +7,7 @@ A simple rule-based classifier that categorises user input into:
 - statement
 - opinion
 
-Week 2 deliverable: minimal working classifier with concise/verbose modes.
+Week 3 deliverable: m/l layer
 """
 
 class TaskTypeClassifier:
@@ -54,4 +54,44 @@ class TaskTypeClassifier:
                 "label": label,
                 "confidence": "rule-based",
                 "notes": "Matched via keyword rules"
+            }
+        
+        from sklearn.pipeline import Pipeline
+
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, f1_score, confusion_matrix
+from sklearn.pipeline import Pipeline
+
+class MLTaskTypeClassifier:
+    def __init__(self):
+        self.pipeline = Pipeline([
+            ("tfidf", TfidfVectorizer()),
+            ("clf", LogisticRegression(max_iter=1000)),
+        ])
+
+    def train(self, texts, labels):
+        X_train, X_test, y_train, y_test = train_test_split(
+            texts, labels, test_size=0.2, random_state=42
+        )
+        self.pipeline.fit(X_train, y_train)
+        y_pred = self.pipeline.predict(X_test)
+
+        print("Accuracy:", accuracy_score(y_test, y_pred))
+        print("F1 Score:", f1_score(y_test, y_pred, average="weighted"))
+        print("Confusion Matrix:\n", confusion_matrix(y_test, y_pred))
+
+    def classify(self, text: str, mode="concise"):
+        label = self.pipeline.predict([text])[0]
+        return self._format_output(label, mode)
+
+    def _format_output(self, label, mode):
+        if mode == "concise":
+            return label
+        if mode == "verbose":
+            return {
+                "label": label,
+                "confidence": "ml-model",
+                "notes": "Predicted via trained ML model"
             }

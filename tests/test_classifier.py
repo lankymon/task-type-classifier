@@ -35,3 +35,28 @@ class TestTaskTypeClassifier(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+from src.task_type_classifier.classifier import MLTaskTypeClassifier
+
+class TestMLTaskTypeClassifier(unittest.TestCase):
+
+    def setUp(self):
+        self.examples = [
+            "How do I do this?",
+            "Build me a rig",
+            "I think this is good",
+            "The camera is on the shelf"
+        ]
+        self.labels = [
+            "question",
+            "command",
+            "opinion",
+            "statement"
+        ]
+        self.clf = MLTaskTypeClassifier()
+        self.clf.train(self.examples, self.labels)
+
+    def test_prediction_labels(self):
+        for text in self.examples:
+            prediction = self.clf.classify(text)
+            self.assertIn(prediction, self.labels)
