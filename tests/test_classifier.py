@@ -3,7 +3,7 @@ Unit tests for the Task Type Classifier.
 """
 
 import unittest
-from src.task_type_classifier.core import classify_text
+from core import classify_text
 
 
 class TestTaskTypeClassifier(unittest.TestCase):

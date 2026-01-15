@@ -22,18 +22,6 @@ class TaskTypeClassifier:
     def classify(self, text: str, mode="concise"):
         """
         Classify the input text into a task type.
-
-        Parameters
-        ----------
-        text : str
-            The input text to classify.
-        mode : str
-            "concise" -> return only the label
-            "verbose" -> return a dict with metadata
-
-        Returns
-        -------
-        str or dict
         """
         text_lower = text.lower()
 
@@ -55,14 +43,14 @@ class TaskTypeClassifier:
                 "confidence": "rule-based",
                 "notes": "Matched via keyword rules"
             }
-        
-        from sklearn.pipeline import Pipeline
 
+
+from sklearn.pipeline import Pipeline
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score, f1_score, confusion_matrix
-from sklearn.pipeline import Pipeline
+
 
 class MLTaskTypeClassifier:
     def __init__(self):

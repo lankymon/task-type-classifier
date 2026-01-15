@@ -1,75 +1,103 @@
-# task-type-classifier
+# **task-type-classifier**
 
-## Overview
+A modular text‑classification project that identifies the type of user input — **question**, **command**, **statement**, or **opinion** — using both rule‑based logic and a scikit‑learn machine‑learning model.
 
-A minimal, modular AI classifier that identifies the type of sentence or argument being submitted (question, command, statement, or opinion).  
-This is the Week 2 foundational component for a larger AI system.
+---
 
-## Setup
+## **Setup**
 
-To create and activate the virtual environment and install dependencies:
+Create and activate the virtual environment, then install dependencies:
 
 ```powershell
 .\setup_env.ps1
 ```
 
-## Running Tests
+---
 
-To run the test suite:
+## **Running Tests**
+
+Execute the full test suite:
 
 ```powershell
 .\run_tests.ps1
 ```
 
-## Notebooks
+---
 
-To launch Jupyter Lab inside the project environment:
+## **Notebooks**
+
+Launch Jupyter Lab inside the project environment:
 
 ```powershell
 .\start_notebook.ps1
 ```
 
-## Project Structure
+---
 
-- `src/task_type_classifier/` – source code
-  - `classifier.py` – contains both rule-based and ML classifiers
-  - `core.py` – unified interface for classification
-  - `utils.py` – helper functions
-- `tests/` – test suite for both classifiers
-- `notebooks/` – exploratory notebooks
-- `data/` – project-specific datasets (not synced)
-- `scripts/` – helper scripts (per-project)
+## **Project Structure**
 
-## ML Classifier (Week 2 Extension)
+```
+task-type-classifier/
+│
+├── src/task_type_classifier/
+│   ├── classifier.py      # rule-based + ML classifiers
+│   ├── core.py            # unified classification interface
+│   └── utils.py           # helper utilities
+│
+├── tests/                 # test suite
+├── notebooks/             # exploratory analysis + prototyping
+├── data/                  # datasets (ignored in Git)
+├── scripts/               # helper scripts
+├── week3_classifier.py    # standalone ML demo (Week 3 deliverable)
+│
+├── main.py                # demo entry point
+├── requirements.txt
+└── README.md
+```
 
-This project now includes a trained machine learning model using scikit-learn to classify task types.
+---
 
-### Features
+## **Machine Learning Classifier (Week 3)**
 
-- TF-IDF vectorisation
-- Logistic Regression (swappable with Linear SVM)
+The project now includes a scikit‑learn pipeline that classifies text using TF‑IDF features and Logistic Regression.
+
+### **Features**
+
+- TF‑IDF vectorisation
+- Logistic Regression (easily swapped for Linear SVM)
 - Train/test split
-- Accuracy and F1 score metrics
+- Accuracy + F1 score
 - Confusion matrix
-- Modular pipeline structure
+- Clean, modular pipeline design
 
-### Usage
+### **Demo**
 
-To run the demo comparing rule-based and ML classifiers:
+Run the main project demo:
 
 ```powershell
 python main.py
 ```
 
-### Requirements
+Run the standalone Week 3 ML artefact:
 
-Add to `requirements.txt`:
+```powershell
+python week3_classifier.py
+```
+
+---
+
+## **Requirements**
+
+Add the following to `requirements.txt`:
 
 ```
 scikit-learn
 numpy
 ```
 
-## Version
+---
 
-This project follows semantic versioning. Current version: **0.2.0**
+## **Version**
+
+This project follows semantic versioning.  
+Current version: **0.2.0**
